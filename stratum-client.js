@@ -29,7 +29,8 @@
   function difficultyToTarget(difficulty) {
     const d = Number(difficulty);
     if (!Number.isFinite(d) || d <= 0) throw new Error("Pool difficulty must be a positive number");
-    const scaled = BigInt(Math.max(1, Math.floor(d * 1e12)));\n    let target = DIFF1 * 1000000000000n / scaled;
+    const scaled = BigInt(Math.max(1, Math.floor(d * 1e12)));
+    let target = DIFF1 * 1000000000000n / scaled;
     if (target < 1n) target = 1n;
     if (target > ((1n << 256n) - 1n)) target = (1n << 256n) - 1n;
     return target.toString(16).padStart(64, "0");
@@ -85,14 +86,14 @@
       this.ws = new WebSocket(url);
       this.ws.onopen = () => {
         this.connected = true; this.emit("state", "connected"); this.log("WebSocket connected; requesting Stratum subscription.");
-        const subscribeId = this.send("mining.subscribe", ["WYATT-BTC-MINER/1.4"]);\n        this.pending.set(subscribeId, "subscribe");
+        const subscribeId = this.send("mining.subscribe", ["WYATT-BTC-MINER/1.4"]);
+        this.pending.set(subscribeId, "subscribe");
         this.auth = { username: username.trim(), password: password || "x" };
       };
       this.ws.onmessage = event => {
         try {
-          const msg = JSON.parse(event.data);
-          if (Array.isArray(msg)) { for (const line of msg) this.handleMessage(line); }
-          else this.handleMessage(msg);
+          const lines = String(event.data).split(/\r?\n/).filter(line => line.trim());
+          for (const line of lines) this.handleMessage(JSON.parse(line));
         } catch (e) { this.log("Could not parse pool message: " + e.message); }
       };
       this.ws.onerror = () => { this.emit("state", "error"); this.log("WebSocket error. Check the endpoint and whether it supports browser WSS connections."); };
