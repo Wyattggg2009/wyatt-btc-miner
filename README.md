@@ -24,7 +24,7 @@ The easy target in the original page is a demonstration only. The genesis target
 
 ## Run
 1. Open `index.html` for the local SHA-256d test.
-2. Open `pool.html` for the Stratum WSS dashboard.
+2. Open `pool.html` for the Stratum WSS dashboard and click **Run protocol self-test**. This checks the 80-byte header layout, byte order, and difficulty-1 share target without contacting a pool.
 3. Obtain the exact endpoint and worker format from the mining pool's official documentation.
 4. Use only a documented `wss://` endpoint in the browser dashboard. If the pool only offers `stratum+tcp://`, this page cannot connect directly.
 5. For ASIC mining, configure the miner itself with the pool's official TCP endpoint, worker name, and worker password. Follow the ASIC manufacturer's instructions.
