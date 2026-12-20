@@ -5,7 +5,6 @@
 (function (root) {
   "use strict";
   const DIFF1 = BigInt("0x00000000ffff0000000000000000000000000000000000000000000000000000");
-  const te = new TextEncoder();
   const hexToBytes = (hex) => {
     if (typeof hex !== "string" || hex.length % 2 || !/^[0-9a-f]*$/i.test(hex)) throw new Error("Invalid hexadecimal field");
     return Uint8Array.from(hex.match(/../g) || [], x => parseInt(x, 16));
