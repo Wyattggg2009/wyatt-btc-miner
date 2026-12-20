@@ -49,10 +49,10 @@
     const coinbase = concat(hexToBytes(job.coinb1), hexToBytes(extranonce1), hexToBytes(extranonce2), hexToBytes(job.coinb2));
     let merkle = await sha256d(coinbase);
     for (const branch of job.merkle_branch) merkle = await sha256d(concat(merkle, hexToBytes(branch)));
-    const version = hexToBytes(job.version);
+    const version = reverse(hexToBytes(job.version));
     const prevhash = reverseWords(hexToBytes(job.prevhash));
-    const ntime = hexToBytes(job.ntime);
-    const nbits = hexToBytes(job.nbits);
+    const ntime = reverse(hexToBytes(job.ntime));
+    const nbits = reverse(hexToBytes(job.nbits));
     if (version.length !== 4 || prevhash.length !== 32 || merkle.length !== 32 || ntime.length !== 4 || nbits.length !== 4) {
       throw new Error("Pool job fields did not produce a valid 80-byte block header");
     }
