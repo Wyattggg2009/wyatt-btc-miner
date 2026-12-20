@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101114"><title>WYATT BTC MINER — Pool & Hardware Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0c0f;--panel:#15171c;--line:#292d35;--muted:#9ba3b2;--orange:#f7931a;--green:#48d597;--red:#ff7777}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#33200d,transparent 36%),var(--bg);color:#f4f5f7;font:15px/1.5 system-ui,sans-serif}.wrap{max-width:1100px;margin:auto;padding:26px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;gap:12px;align-items:center}.coin{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#17120b;font-size:27px;font-weight:900}.eyebrow{color:var(--orange);font-size:11px;letter-spacing:.15em;font-weight:800}h1{font-size:23px;margin:2px 0}.muted,.small{color:var(--muted);font-size:13px}.pill{border:1px solid #57401f;border-radius:99px;padding:6px 10px;color:#ffc16b;font-size:12px}.hero,.panel,.stat{border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:18px;margin-top:15px}.hero{background:linear-gradient(120deg,#20170f,#17191e 65%);border-color:#3a2a18}.hero h2{margin:0 0 5px}.warning{padding:11px 13px;border-radius:9px;background:#332515;color:#ffd7a3;font-size:13px;margin-top:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{margin:0}.stat .k{font-size:12px;color:var(--muted)}.stat .v{font-size:24px;font-weight:750;overflow-wrap:anywhere}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel h3{margin:0 0 12px}.field{margin:11px 0}.field label{display:block;font-size:12px;color:#c5cad3;margin-bottom:5px}.field input{width:100%;padding:11px;border:1px solid #363b45;border-radius:9px;background:#0e1014;color:#fff;font:13px ui-monospace,monospace}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}button,.linkbtn{border:0;border-radius:9px;padding:10px 14px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block}.primary{background:var(--orange);color:#17120b}.secondary{background:#292d35;color:#f4f5f7}button:disabled{opacity:.45;cursor:not-allowed}.status{font-size:13px;color:var(--muted);margin-top:10px}.good{color:var(--green)}.bad{color:var(--red)}.log{height:160px;overflow:auto;background:#0e1014;border:1px solid var(--line);border-radius:9px;padding:10px;font:12px/1.6 ui-monospace,monospace}.log div{border-bottom:1px solid #1d2026;padding:2px 0}.statline{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0;font-size:13px}.statline b{font-variant-numeric:tabular-nums}.note{font-size:13px;color:var(--muted)}a{color:#ffc16b}@media(max-width:760px){.cols{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start;flex-direction:column}}
+</style></head><body><main class="wrap">
+<header class="top"><div class="brand"><div class="coin">₿</div><div><div class="eyebrow">BUILD 1.2 · 1.3 · 1.4</div><h1>Pool & Hardware Lab</h1><div class="muted">WYATT BTC MINER</div></div></div><a class="linkbtn secondary" href="./index.html">← Back to miner</a></header>
+<section class="hero"><h2>Real pool protocol, honest hardware status.</h2><div class="muted">This lab can speak Stratum V1 over a pool-provided secure WebSocket endpoint, prepare jobs, search share targets, submit shares, and count the pool's replies.</div><div class="warning"><b>Important:</b> Most Bitcoin pools expose Stratum over raw TCP, which a normal browser cannot open. This page only connects to a documented <b>wss://</b> endpoint. Never paste a wallet seed or private key here. Browser CPU hashing is only a protocol test; it is not competitive Bitcoin mining.</div></section>
+<section class="grid">
+<div class="stat"><div class="k">POOL STATUS</div><div class="v" id="poolState">Offline</div></div>
+<div class="stat"><div class="k">ACCEPTED SHARES</div><div class="v" id="accepted">0</div></div>
+<div class="stat"><div class="k">REJECTED SHARES</div><div class="v" id="rejected">0</div></div>
+<div class="stat"><div class="k">BROWSER HASHRATE</div><div class="v" id="rate">0 H/s</div></div>
+</section>
+<div class="cols">
+<section class="panel"><h3>1.2 · Stratum V1 pool connection</h3>
+<div class="field"><label for="poolUrl">Pool secure WebSocket URL (wss://)</label><input id="poolUrl" placeholder="wss://pool.example/stratum"></div>
+<div class="field"><label for="workerName">Pool worker username (not your wallet seed)</label><input id="workerName" autocomplete="username" placeholder="account.worker"></div>
+<div class="field"><label for="workerPass">Worker password (if required)</label><input id="workerPass" type="password" autocomplete="off" value="x"></div>
+<div class="actions"><button class="primary" id="connect">Connect pool</button><button class="secondary" id="disconnect" disabled>Disconnect</button></div>
+<div class="status" id="poolHint">No pool connection. Credentials are held only in this page's memory and are not saved.</div>
+</section>
+<section class="panel"><h3>1.3 · ASIC hardware integration</h3>
+<p class="note">Most ASIC miners connect directly to a pool using their own Stratum TCP client. Configure the ASIC itself with the pool's official stratum+tcp:// address, your worker name, and its worker password. This browser page cannot configure arbitrary ASIC models or open their raw TCP interface.</p>
+<div class="statline"><span>Direct ASIC mining</span><b>Configure on device</b></div>
+<div class="statline"><span>Universal browser-to-ASIC control</span><b>Not available</b></div>
+<div class="statline"><span>Hardware status adapter</span><b>Not connected</b></div>
+<p class="note">Build 1.3 includes a documented integration boundary, not a claim that a specific ASIC has been detected. A real adapter must be designed for the exact miner model and its authorized API.</p>
+</section>
+</div>
+<div class="cols">
+<section class="panel"><h3>1.4 · Share accounting</h3>
+<div class="statline"><span>Current pool difficulty</span><b id="difficulty">—</b></div>
+<div class="statline"><span>Current job</span><b id="jobId">—</b></div>
+<div class="statline"><span>Shares submitted</span><b id="submitted">0</b></div>
+<div class="statline"><span>Last share hash</span><b id="lastHash">—</b></div>
+<p class="note">Accepted/rejected counters change only after the connected pool replies to a submitted share. A local hash match alone is not counted as accepted.</p>
+<div class="actions"><button class="secondary" id="startCpu" disabled>Start browser protocol test</button><button class="secondary" id="stopCpu" disabled>Stop test</button></div>
+<div class="status" id="workStatus">Waiting for pool authorization and a job.</div>
+</section>
+<section class="panel"><h3>Connection activity</h3><div class="log" id="log" aria-live="polite"><div>Pool lab ready. No connection is active.</div></div></section>
+</div>
+<p class="note" style="margin-top:18px">Security: use only a pool endpoint you trust, verify its official documentation, and use a dedicated worker password where supported. WSS connections reveal your IP address to the endpoint. Do not enter wallet recovery phrases, private keys, exchange passwords, or account login passwords.</p>
+</main>
+<script src="./stratum-client.js"></script><script>
+const $=id=>document.getElementById(id);let client=null,worker=null,submitted=0,currentWork=null;
+function log(s){const d=document.createElement("div");d.textContent=new Date().toLocaleTimeString()+"  "+s;$("log").prepend(d);}
+function state(s){$("poolState").textContent=s;$("poolState").className="v "+(s==="authorized"?"good":s==="error"||s==="unauthorized"?"bad":"");$("connect").disabled=s==="connecting"||s==="connected"||s==="authorized";$("disconnect").disabled=!(s==="connecting"||s==="connected"||s==="authorized");}
+function stopWorker(){if(worker){worker.postMessage({type:"stop"});worker.terminate();worker=null;} $("stopCpu").disabled=true;$("startCpu").disabled=!client||!client.authorized||!currentWork;}
+function startWorker(){if(!currentWork||!client||!client.authorized)return;stopWorker();worker=new Worker("./stratum-worker.js");worker.onmessage=e=>{const m=e.data;if(m.type==="progress"){$("rate").textContent=Math.round(m.hashrate).toLocaleString()+" H/s";}else if(m.type==="share"){stopWorker();$("lastHash").textContent=m.hash;$("submitted").textContent=String(++submitted);$("workStatus").textContent="Share found locally; submitting to pool…";try{client.submitShare(m);log("Submitting share for job "+m.jobId+".");}catch(err){log("Share submit failed: "+err.message);}}else if(m.type==="error"){stopWorker();$("workStatus").textContent=m.message;log("Miner worker error: "+m.message);}else if(m.type==="exhausted"){stopWorker();$("workStatus").textContent="Nonce range exhausted; waiting for a new pool job.";}};worker.onerror=e=>{stopWorker();log("Worker error: "+e.message);};worker.postMessage({type:"start",header:currentWork.header,target:currentWork.target,job:{jobId:currentWork.jobId,extranonce2:currentWork.extranonce2,ntime:currentWork.ntime},batchSize:256});$("stopCpu").disabled=false;$("startCpu").disabled=true;$("workStatus").textContent="Browser CPU searching the pool share target. This is not ASIC mining.";}
+$("connect").onclick=()=>{try{if(client)client.disconnect();client=new WyattStratum.StratumClient({state:s=>state(s),log,work:w=>{currentWork=w;$("difficulty").textContent=w.difficulty;$("jobId").textContent=w.jobId;$("startCpu").disabled=false;$("workStatus").textContent="Pool job ready. Browser CPU test is optional.";log("Prepared 80-byte job header and share target.");},clean:()=>{stopWorker();currentWork=null;$("startCpu").disabled=true;},share:s=>{$("accepted").textContent=s.acceptedCount;$("rejected").textContent=s.rejectedCount;$("workStatus").textContent=s.accepted?"Pool accepted the share.":"Pool rejected the share"+(s.reason?": "+s.reason:"");},});client.connect($("poolUrl").value.trim(),$("workerName").value,$("workerPass").value);}catch(e){log("Connection error: "+e.message);$("poolHint").textContent=e.message;}};
+$("disconnect").onclick=()=>{stopWorker();if(client)client.disconnect();client=null;currentWork=null;state("Offline");$("poolHint").textContent="Disconnected. Credentials were not saved.";};
+$("startCpu").onclick=startWorker;$("stopCpu").onclick=()=>{stopWorker();$("workStatus").textContent="Browser test stopped.";};
+</script></body></html>
