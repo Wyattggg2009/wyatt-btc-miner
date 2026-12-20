@@ -29,7 +29,7 @@
   function difficultyToTarget(difficulty) {
     const d = Number(difficulty);
     if (!Number.isFinite(d) || d <= 0) throw new Error("Pool difficulty must be a positive number");
-    let target = BigInt(DIFF1) * 1000000000000n / BigInt(Math.max(1, Math.floor(d * 1e12)));
+    const scaled = BigInt(Math.max(1, Math.floor(d * 1e12)));\n    let target = DIFF1 * 1000000000000n / scaled;
     if (target < 1n) target = 1n;
     if (target > ((1n << 256n) - 1n)) target = (1n << 256n) - 1n;
     return target.toString(16).padStart(64, "0");
@@ -85,7 +85,7 @@
       this.ws = new WebSocket(url);
       this.ws.onopen = () => {
         this.connected = true; this.emit("state", "connected"); this.log("WebSocket connected; requesting Stratum subscription.");
-        this.send("mining.subscribe", ["WYATT-BTC-MINER/1.4"]);
+        const subscribeId = this.send("mining.subscribe", ["WYATT-BTC-MINER/1.4"]);\n        this.pending.set(subscribeId, "subscribe");
         this.auth = { username: username.trim(), password: password || "x" };
       };
       this.ws.onmessage = event => {
